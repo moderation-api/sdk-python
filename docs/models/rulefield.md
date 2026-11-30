@@ -1,0 +1,14 @@
+# RuleField
+
+
+## Fields
+
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `field`                                                                    | *str*                                                                      | :heavy_check_mark:                                                         | The value for `field` in a condition.                                      |
+| `label`                                                                    | *str*                                                                      | :heavy_check_mark:                                                         | N/A                                                                        |
+| `group`                                                                    | *str*                                                                      | :heavy_check_mark:                                                         | What the field belongs to, for example a policy or "Author".               |
+| `type`                                                                     | [models.RuleFieldType](../models/rulefieldtype.md)                         | :heavy_check_mark:                                                         | The kind of value. Numbers are 0 to 1 scores unless `format` is `integer`. |
+| `format_`                                                                  | [Nullable[models.Format]](../models/format_.md)                            | :heavy_check_mark:                                                         | `integer` for plain counts, such as days or redirects.                     |
+| `operators`                                                                | List[[models.RuleFieldOperator](../models/rulefieldoperator.md)]           | :heavy_check_mark:                                                         | The operators this field takes.                                            |
+| `values`                                                                   | List[*str*]                                                                | :heavy_check_mark:                                                         | For enums: the values the field can have.                                  |

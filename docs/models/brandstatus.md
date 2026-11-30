@@ -1,12 +1,12 @@
-# Value
+# BrandStatus
 
 ## Example Usage
 
 ```python
-from moderation_api.models import Value
+from moderation_api.models import BrandStatus
 
 # Open enum: unrecognized values are captured as UnrecognizedStr
-value: Value = "positive"
+value: BrandStatus = "enabled"
 ```
 
 
@@ -14,6 +14,5 @@ value: Value = "positive"
 
 This is an open enum. Unrecognized values will not fail type checks.
 
-- `"positive"`
-- `"neutral"`
-- `"negative"`
+- `"enabled"`
+- `"blocked"`

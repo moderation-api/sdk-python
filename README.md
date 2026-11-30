@@ -380,6 +380,22 @@ Create the organization client only where you manage projects and channels, for 
 * [delete](docs/sdks/channels/README.md#delete) - Delete a channel
 * [duplicate](docs/sdks/channels/README.md#duplicate) - Duplicate a channel
 
+#### [Channels.Guidelines](docs/sdks/guidelines/README.md)
+
+* [retrieve](docs/sdks/guidelines/README.md#retrieve) - Get channel guidelines
+* [update](docs/sdks/guidelines/README.md#update) - Update channel guidelines
+
+#### [Channels.Policies](docs/sdks/policies/README.md)
+
+* [retrieve](docs/sdks/policies/README.md#retrieve) - Get channel policies
+* [update](docs/sdks/policies/README.md#update) - Update channel policies
+* [upgrade](docs/sdks/policies/README.md#upgrade) - Upgrade a channel policy
+
+#### [Channels.Wordlists](docs/sdks/wordlists/README.md)
+
+* [retrieve](docs/sdks/wordlists/README.md#retrieve) - Get channel wordlists
+* [update](docs/sdks/wordlists/README.md#update) - Update channel wordlists
+
 ### [Content](docs/sdks/contentsdk/README.md)
 
 * [reject](docs/sdks/contentsdk/README.md#reject) - Reject content
@@ -416,6 +432,16 @@ Create the organization client only where you manage projects and channels, for 
 * [resolve_many](docs/sdks/items/README.md#resolve_many) - Resolve queue items
 * [unresolve](docs/sdks/items/README.md#unresolve) - Unresolve a queue item
 
+### [Rules](docs/sdks/rules/README.md)
+
+* [list](docs/sdks/rules/README.md#list) - List rules
+* [create](docs/sdks/rules/README.md#create) - Create a rule
+* [retrieve](docs/sdks/rules/README.md#retrieve) - Get a rule
+* [update](docs/sdks/rules/README.md#update) - Update a rule
+* [delete](docs/sdks/rules/README.md#delete) - Delete a rule
+* [fields](docs/sdks/rules/README.md#fields) - Get rule fields
+* [simulate](docs/sdks/rules/README.md#simulate) - Simulate rules
+
 ### [Webhooks](docs/sdks/webhooks/README.md)
 
 * [list](docs/sdks/webhooks/README.md#list) - List webhooks
@@ -428,13 +454,14 @@ Create the organization client only where you manage projects and channels, for 
 
 * [retrieve](docs/sdks/webhooksecret/README.md#retrieve) - Get the webhook signing secret
 
-### [Wordlist](docs/sdks/wordlist/README.md)
+### [Wordlist](docs/sdks/wordlistsdk/README.md)
 
-* [list](docs/sdks/wordlist/README.md#list) - List wordlists
-* [create](docs/sdks/wordlist/README.md#create) - Create wordlist
-* [retrieve](docs/sdks/wordlist/README.md#retrieve) - Get wordlist
-* [update](docs/sdks/wordlist/README.md#update) - Update wordlist
-* [get_embedding_status](docs/sdks/wordlist/README.md#get_embedding_status) - Get embedding status
+* [list](docs/sdks/wordlistsdk/README.md#list) - List wordlists
+* [create](docs/sdks/wordlistsdk/README.md#create) - Create wordlist
+* [retrieve](docs/sdks/wordlistsdk/README.md#retrieve) - Get wordlist
+* [update](docs/sdks/wordlistsdk/README.md#update) - Update wordlist
+* [delete](docs/sdks/wordlistsdk/README.md#delete) - Delete wordlist
+* [get_embedding_status](docs/sdks/wordlistsdk/README.md#get_embedding_status) - Get embedding status
 
 #### [Wordlist.Words](docs/sdks/words/README.md)
 
@@ -570,7 +597,7 @@ with ModerationAPI(
 * [`ModerationAPIError`](./src/moderation_api/errors/moderationapierror.py): The base class for HTTP error responses.
   * [`AuthenticationError`](./src/moderation_api/errors/authenticationerror.py): The API key is missing, invalid or revoked. Status code `401`.
   * [`RateLimitError`](./src/moderation_api/errors/ratelimiterror.py): Too many requests. Retry after the number of seconds in the `Retry-After` header. Status code `429`.
-  * [`BadRequestError`](./src/moderation_api/errors/badrequesterror.py): The request is malformed or a parameter is invalid. Status code `400`. *
+  * [`NotFoundError`](./src/moderation_api/errors/notfounderror.py): The resource does not exist or the key cannot see it. Status code `404`. *
 
 <details><summary>Less common errors (9)</summary>
 
@@ -583,10 +610,10 @@ with ModerationAPI(
 
 
 **Inherit from [`ModerationAPIError`](./src/moderation_api/errors/moderationapierror.py)**:
-* [`NotFoundError`](./src/moderation_api/errors/notfounderror.py): The resource does not exist or the key cannot see it. Status code `404`. Applicable to 44 of 58 methods.*
-* [`PermissionDeniedError`](./src/moderation_api/errors/permissiondeniederror.py): The API key cannot do this, or the plan limit for this resource is reached. Status code `403`. Applicable to 36 of 58 methods.*
-* [`InternalServerError`](./src/moderation_api/errors/internalservererror.py): Something went wrong on our side. Retry with backoff. Status code `500`. Applicable to 23 of 58 methods.*
-* [`ConflictError`](./src/moderation_api/errors/conflicterror.py): The request conflicts with the current state of a resource. Status code `409`. Applicable to 2 of 58 methods.*
+* [`BadRequestError`](./src/moderation_api/errors/badrequesterror.py): The request is malformed or a parameter is invalid. Status code `400`. Applicable to 55 of 73 methods.*
+* [`PermissionDeniedError`](./src/moderation_api/errors/permissiondeniederror.py): The API key cannot do this, or the plan limit for this resource is reached. Status code `403`. Applicable to 50 of 73 methods.*
+* [`InternalServerError`](./src/moderation_api/errors/internalservererror.py): Something went wrong on our side. Retry with backoff. Status code `500`. Applicable to 23 of 73 methods.*
+* [`ConflictError`](./src/moderation_api/errors/conflicterror.py): The request conflicts with the current state of a resource. Status code `409`. Applicable to 2 of 73 methods.*
 * [`ResponseValidationError`](./src/moderation_api/errors/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 
 </details>

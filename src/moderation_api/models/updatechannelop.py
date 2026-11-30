@@ -44,6 +44,21 @@ UpdateChannelTranscriptionQuality = Literal[
 r"""Trade-off between transcription speed and accuracy."""
 
 
+UpdateChannelRuleEvaluationMode = Literal[
+    "MOST_RESTRICTIVE",
+    "FIRST_MATCH",
+]
+r"""`FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins."""
+
+
+UpdateChannelRuleDefaultAction = Literal[
+    "review",
+    "allow",
+    "reject",
+]
+r"""The action when no rule matches."""
+
+
 class UpdateChannelRequestBodyTypedDict(TypedDict):
     name: NotRequired[str]
     r"""The channel's name."""
@@ -77,6 +92,20 @@ class UpdateChannelRequestBodyTypedDict(TypedDict):
     r"""The most frames moderated per video."""
     spread_frames: NotRequired[bool]
     r"""Whether frames are spread evenly across the whole video."""
+    rule_evaluation_mode: NotRequired[UpdateChannelRuleEvaluationMode]
+    r"""`FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins."""
+    rule_default_action: NotRequired[UpdateChannelRuleDefaultAction]
+    r"""The action when no rule matches."""
+    severity_triage_enabled: NotRequired[bool]
+    r"""Whether the severity score decides the action after the custom rules: reject at `severityThresholdBlock`, review at `severityThresholdReview`."""
+    severity_threshold_review: NotRequired[int]
+    r"""The severity score (0 to 100) at which content goes to review."""
+    severity_threshold_block: NotRequired[int]
+    r"""The severity score (0 to 100) at which content is rejected."""
+    casebook_rule_enabled: NotRequired[bool]
+    r"""Whether the project's casebook (past moderator decisions on similar content) decides the action on this channel. Needs a plan with the casebook."""
+    casebook_rule_position: NotRequired[Nullable[int]]
+    r"""Where the casebook rule runs: the number of custom rules that run before it. Null runs it after all custom rules, just before severity triage."""
 
 
 class UpdateChannelRequestBody(BaseModel):
@@ -155,6 +184,43 @@ class UpdateChannelRequestBody(BaseModel):
     )
     r"""Whether frames are spread evenly across the whole video."""
 
+    rule_evaluation_mode: Annotated[
+        Optional[UpdateChannelRuleEvaluationMode],
+        pydantic.Field(alias="ruleEvaluationMode"),
+    ] = None
+    r"""`FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins."""
+
+    rule_default_action: Annotated[
+        Optional[UpdateChannelRuleDefaultAction],
+        pydantic.Field(alias="ruleDefaultAction"),
+    ] = None
+    r"""The action when no rule matches."""
+
+    severity_triage_enabled: Annotated[
+        Optional[bool], pydantic.Field(alias="severityTriageEnabled")
+    ] = None
+    r"""Whether the severity score decides the action after the custom rules: reject at `severityThresholdBlock`, review at `severityThresholdReview`."""
+
+    severity_threshold_review: Annotated[
+        Optional[int], pydantic.Field(alias="severityThresholdReview")
+    ] = None
+    r"""The severity score (0 to 100) at which content goes to review."""
+
+    severity_threshold_block: Annotated[
+        Optional[int], pydantic.Field(alias="severityThresholdBlock")
+    ] = None
+    r"""The severity score (0 to 100) at which content is rejected."""
+
+    casebook_rule_enabled: Annotated[
+        Optional[bool], pydantic.Field(alias="casebookRuleEnabled")
+    ] = None
+    r"""Whether the project's casebook (past moderator decisions on similar content) decides the action on this channel. Needs a plan with the casebook."""
+
+    casebook_rule_position: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="casebookRulePosition")
+    ] = UNSET
+    r"""Where the casebook rule runs: the number of custom rules that run before it. Null runs it after all custom rules, just before severity triage."""
+
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
         optional_fields = set(
@@ -175,9 +241,16 @@ class UpdateChannelRequestBody(BaseModel):
                 "frameCaptureInterval",
                 "maxFramesPerVideo",
                 "spreadFrames",
+                "ruleEvaluationMode",
+                "ruleDefaultAction",
+                "severityTriageEnabled",
+                "severityThresholdReview",
+                "severityThresholdBlock",
+                "casebookRuleEnabled",
+                "casebookRulePosition",
             ]
         )
-        nullable_fields = set(["description"])
+        nullable_fields = set(["description", "casebookRulePosition"])
         serialized = handler(self)
         m = {}
 

@@ -297,7 +297,54 @@ SubmitContentMetaType = Literal[
 r"""The meta type of content being moderated"""
 
 
-ActionRequest = Literal[
+class CampaignRequestTypedDict(TypedDict):
+    r"""The messaging campaign (10DLC) that sends this message. Requires the campaign add-on."""
+
+    id: str
+    r"""Your ID for the campaign, for example the TCR campaign ID. The campaign is created the first time we see it."""
+    brand_id: NotRequired[str]
+    r"""Your ID for the brand that owns the campaign, for example the TCR brand ID."""
+    account_id: NotRequired[str]
+    r"""The ID of the account in your system that sends for this campaign."""
+    sub_account_id: NotRequired[str]
+    r"""The ID of the sub-account in your system that sends for this campaign."""
+
+
+class CampaignRequest(BaseModel):
+    r"""The messaging campaign (10DLC) that sends this message. Requires the campaign add-on."""
+
+    id: str
+    r"""Your ID for the campaign, for example the TCR campaign ID. The campaign is created the first time we see it."""
+
+    brand_id: Annotated[Optional[str], pydantic.Field(alias="brandId")] = None
+    r"""Your ID for the brand that owns the campaign, for example the TCR brand ID."""
+
+    account_id: Annotated[Optional[str], pydantic.Field(alias="accountId")] = None
+    r"""The ID of the account in your system that sends for this campaign."""
+
+    sub_account_id: Annotated[Optional[str], pydantic.Field(alias="subAccountId")] = (
+        None
+    )
+    r"""The ID of the sub-account in your system that sends for this campaign."""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        optional_fields = set(["brandId", "accountId", "subAccountId"])
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+ClientActionAction = Literal[
     "review",
     "allow",
     "reject",
@@ -315,7 +362,7 @@ r"""How your recommendation combines with ours. Defaults to 'escalate', which on
 class SubmitContentClientActionTypedDict(TypedDict):
     r"""A recommendation from your own client-side flagging (e.g. a banned-IP list or a third-party tool). Feeds the rules engine and can escalate or override the recommended action. Does not change whether our analysis flagged the content."""
 
-    action: ActionRequest
+    action: ClientActionAction
     r"""Your recommendation for the content: allow, review, or reject."""
     behavior: NotRequired[SubmitContentBehavior]
     r"""How your recommendation combines with ours. Defaults to 'escalate', which only applies it when stricter than ours; 'override' replaces ours outright."""
@@ -328,7 +375,7 @@ class SubmitContentClientActionTypedDict(TypedDict):
 class SubmitContentClientAction(BaseModel):
     r"""A recommendation from your own client-side flagging (e.g. a banned-IP list or a third-party tool). Feeds the rules engine and can escalate or override the recommended action. Does not change whether our analysis flagged the content."""
 
-    action: ActionRequest
+    action: ClientActionAction
     r"""Your recommendation for the content: allow, review, or reject."""
 
     behavior: Optional[SubmitContentBehavior] = None
@@ -357,7 +404,7 @@ class SubmitContentClientAction(BaseModel):
         return m
 
 
-class GuidelineTypedDict(TypedDict):
+class SubmitContentGuidelineTypedDict(TypedDict):
     flag: bool
     instructions: str
     guideline_key: str
@@ -365,7 +412,7 @@ class GuidelineTypedDict(TypedDict):
     id: Literal["guideline"]
 
 
-class Guideline(BaseModel):
+class SubmitContentGuideline(BaseModel):
     flag: bool
 
     instructions: str
@@ -612,7 +659,7 @@ class UnicodeSpoofingTypedDict(TypedDict):
     threshold: NotRequired[float]
     id: Literal["unicode_spoofing"]
     signals: NotRequired[Dict[str, SignalsRequestTypedDict]]
-    r"""Per-signal flag toggles. Omitted spoofing signals are enabled; encoding_damage defaults to off because decode damage (U+FFFD) marks a broken pipeline, not an attack. A disabled signal is still detected and reported as a label, but does not by itself flag the policy."""
+    r"""Per-signal flag toggles. Omitted spoofing signals are enabled; encoding_damage defaults to off because decode damage (U+FFFD) marks a broken pipeline, not an attack, and hidden_lookalike and leetspeak default to off because they are opt-in. A disabled signal is still detected and reported as a label, but does not by itself flag the policy. Lookalike words are only spelled out in the cleaned text when their signal is enabled."""
 
 
 class UnicodeSpoofing(BaseModel):
@@ -629,7 +676,7 @@ class UnicodeSpoofing(BaseModel):
     ] = "unicode_spoofing"
 
     signals: Optional[Dict[str, SignalsRequest]] = None
-    r"""Per-signal flag toggles. Omitted spoofing signals are enabled; encoding_damage defaults to off because decode damage (U+FFFD) marks a broken pipeline, not an attack. A disabled signal is still detected and reported as a label, but does not by itself flag the policy."""
+    r"""Per-signal flag toggles. Omitted spoofing signals are enabled; encoding_damage defaults to off because decode damage (U+FFFD) marks a broken pipeline, not an attack, and hidden_lookalike and leetspeak default to off because they are opt-in. A disabled signal is still detected and reported as a label, but does not by itself flag the policy. Lookalike words are only spelled out in the cleaned text when their signal is enabled."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
@@ -1858,8 +1905,8 @@ class Toxicity(BaseModel):
         return m
 
 
-PolicyRequestTypedDict = TypeAliasType(
-    "PolicyRequestTypedDict",
+SubmitContentPolicyRequestTypedDict = TypeAliasType(
+    "SubmitContentPolicyRequestTypedDict",
     Union[
         PIIMaskingTypedDict,
         URLMaskingTypedDict,
@@ -1899,13 +1946,13 @@ PolicyRequestTypedDict = TypeAliasType(
         UnicodeSpoofingTypedDict,
         LowQualityContentTypedDict,
         FaceDetectionTypedDict,
-        GuidelineTypedDict,
+        SubmitContentGuidelineTypedDict,
         URLRiskTypedDict,
     ],
 )
 
 
-PolicyRequest = Annotated[
+SubmitContentPolicyRequest = Annotated[
     Union[
         Toxicity,
         PersonalInformation,
@@ -1946,7 +1993,7 @@ PolicyRequest = Annotated[
         PIIMasking,
         URLMasking,
         URLRisk,
-        Guideline,
+        SubmitContentGuideline,
     ],
     Field(discriminator="id"),
 ]
@@ -1969,11 +2016,13 @@ class SubmitContentRequestBodyTypedDict(TypedDict):
     r"""For example the ID of a chat room or a post"""
     metadata: NotRequired[Dict[str, Any]]
     r"""Any metadata you want to store with the content"""
+    campaign: NotRequired[CampaignRequestTypedDict]
+    r"""The messaging campaign (10DLC) that sends this message. Requires the campaign add-on."""
     client_action: NotRequired[SubmitContentClientActionTypedDict]
     r"""A recommendation from your own client-side flagging (e.g. a banned-IP list or a third-party tool). Feeds the rules engine and can escalate or override the recommended action. Does not change whether our analysis flagged the content."""
     do_not_store: NotRequired[bool]
-    r"""Process the content without saving it on our servers. The item is still created and appears in the review queue, analytics and author history with its moderation results, but its content is empty, so reviewers cannot see what was submitted."""
-    policies: NotRequired[List[PolicyRequestTypedDict]]
+    r"""Only for content you are not allowed to store, such as private messages under a data agreement. The item is still created with its moderation results, but its content is empty, so the dashboard, review queue and author history cannot show what was sent. Do not set it for tests or trials: users check the dashboard to see what was sent."""
+    policies: NotRequired[List[SubmitContentPolicyRequestTypedDict]]
     r"""(Enterprise) override the channel policies for this moderation request only."""
 
 
@@ -2006,15 +2055,18 @@ class SubmitContentRequestBody(BaseModel):
     metadata: Optional[Dict[str, Any]] = None
     r"""Any metadata you want to store with the content"""
 
+    campaign: Optional[CampaignRequest] = None
+    r"""The messaging campaign (10DLC) that sends this message. Requires the campaign add-on."""
+
     client_action: Annotated[
         Optional[SubmitContentClientAction], pydantic.Field(alias="clientAction")
     ] = None
     r"""A recommendation from your own client-side flagging (e.g. a banned-IP list or a third-party tool). Feeds the rules engine and can escalate or override the recommended action. Does not change whether our analysis flagged the content."""
 
     do_not_store: Annotated[Optional[bool], pydantic.Field(alias="doNotStore")] = None
-    r"""Process the content without saving it on our servers. The item is still created and appears in the review queue, analytics and author history with its moderation results, but its content is empty, so reviewers cannot see what was submitted."""
+    r"""Only for content you are not allowed to store, such as private messages under a data agreement. The item is still created with its moderation results, but its content is empty, so the dashboard, review queue and author history cannot show what was sent. Do not set it for tests or trials: users check the dashboard to see what was sent."""
 
-    policies: Optional[List[PolicyRequest]] = None
+    policies: Optional[List[SubmitContentPolicyRequest]] = None
     r"""(Enterprise) override the channel policies for this moderation request only."""
 
     @model_serializer(mode="wrap")
@@ -2028,6 +2080,7 @@ class SubmitContentRequestBody(BaseModel):
                 "authorId",
                 "conversationId",
                 "metadata",
+                "campaign",
                 "clientAction",
                 "doNotStore",
                 "policies",
@@ -2496,6 +2549,9 @@ ReasonCodeEnum = Union[
         "rule_fallback",
         "client_override",
         "casebook_match",
+        "campaign_drift",
+        "campaign_paused",
+        "brand_block",
     ],
     UnrecognizedStr,
 ]
@@ -2612,6 +2668,133 @@ class Casebook(BaseModel):
 
     topic: Nullable[Topic]
     r"""The topic the closest matching case is filed under, or null when it has not been grouped into one yet."""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                m[k] = val
+
+        return m
+
+
+CampaignStatus = Union[
+    Literal[
+        "active",
+        "paused",
+    ],
+    UnrecognizedStr,
+]
+r"""The status of the campaign. A paused campaign is rejected."""
+
+
+BrandStatus = Union[
+    Literal[
+        "enabled",
+        "blocked",
+    ],
+    UnrecognizedStr,
+]
+
+
+Signal = Union[
+    Literal[
+        "off_purpose",
+        "sender_missing",
+        "sender_similar",
+        "sender_mismatch",
+        "url_not_declared",
+        "url_mismatch",
+    ],
+    UnrecognizedStr,
+]
+
+
+ClusterStatus = Union[
+    Literal[
+        "baseline",
+        "pending",
+        "allowed",
+        "rejected",
+    ],
+    UnrecognizedStr,
+]
+r"""baseline: what the campaign is expected to send. pending: a new group that no person decided yet. allowed: a person allowed it. rejected: a person rejected it, and its messages are rejected."""
+
+
+class ClusterTypedDict(TypedDict):
+    id: str
+    r"""The ID of the cluster."""
+    status: ClusterStatus
+    r"""baseline: what the campaign is expected to send. pending: a new group that no person decided yet. allowed: a person allowed it. rejected: a person rejected it, and its messages are rejected."""
+    off_purpose: bool
+    r"""The group does not fit the purpose of the campaign, as registered or learned."""
+    baseline_similarity: Nullable[float]
+    r"""How similar the message is to what the campaign is expected to send, from 0 to 1, or null when there is nothing to compare with yet."""
+
+
+class Cluster(BaseModel):
+    id: str
+    r"""The ID of the cluster."""
+
+    status: ClusterStatus
+    r"""baseline: what the campaign is expected to send. pending: a new group that no person decided yet. allowed: a person allowed it. rejected: a person rejected it, and its messages are rejected."""
+
+    off_purpose: bool
+    r"""The group does not fit the purpose of the campaign, as registered or learned."""
+
+    baseline_similarity: Nullable[float]
+    r"""How similar the message is to what the campaign is expected to send, from 0 to 1, or null when there is nothing to compare with yet."""
+
+    @model_serializer(mode="wrap")
+    def serialize_model(self, handler):
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias or n
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                m[k] = val
+
+        return m
+
+
+class CampaignResponseTypedDict(TypedDict):
+    id: str
+    r"""Your ID for the campaign."""
+    status: CampaignStatus
+    r"""The status of the campaign. A paused campaign is rejected."""
+    brand_status: Nullable[BrandStatus]
+    r"""The status of the brand, or null when the campaign has none."""
+    signals: List[Signal]
+    r"""The campaign signals of the message: off_purpose (the message is in a group that does not fit the purpose of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`."""
+    cluster: Nullable[ClusterTypedDict]
+    r"""The group of similar messages of the campaign that this message is in, or null when it is in none yet."""
+
+
+class CampaignResponse(BaseModel):
+    id: str
+    r"""Your ID for the campaign."""
+
+    status: CampaignStatus
+    r"""The status of the campaign. A paused campaign is rejected."""
+
+    brand_status: Nullable[BrandStatus]
+    r"""The status of the brand, or null when the campaign has none."""
+
+    signals: List[Signal]
+    r"""The campaign signals of the message: off_purpose (the message is in a group that does not fit the purpose of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`."""
+
+    cluster: Nullable[Cluster]
+    r"""The group of similar messages of the campaign that this message is in, or null when it is in none yet."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
@@ -3134,7 +3317,7 @@ class LanguageInsight(BaseModel):
         return m
 
 
-Value = Union[
+SubmitContentValue = Union[
     Literal[
         "positive",
         "neutral",
@@ -3167,7 +3350,7 @@ class SentimentInsightTypedDict(TypedDict):
     r"""Sentiment insight"""
 
     probability: float
-    value: Nullable[Value]
+    value: Nullable[SubmitContentValue]
     id: Literal["sentiment"]
     type: Literal["insight"]
     scores: NotRequired[ScoresTypedDict]
@@ -3179,7 +3362,7 @@ class SentimentInsight(BaseModel):
 
     probability: float
 
-    value: Nullable[Value]
+    value: Nullable[SubmitContentValue]
 
     id: Annotated[
         Annotated[Literal["sentiment"], AfterValidator(validate_const("sentiment"))],
@@ -3356,6 +3539,8 @@ class SubmitContentResponseTypedDict(TypedDict):
     r"""Results of all insights enabled in the channel."""
     meta: MetaTypedDict
     r"""Metadata about the moderation request"""
+    campaign: NotRequired[Nullable[CampaignResponseTypedDict]]
+    r"""What the campaign add-on found for this message. Only in the response when the request names a campaign and the add-on is switched on for the project. Null when the campaign is new with this message. Reports what was found; whether it decided the outcome is shown in `recommendation`."""
     errors: NotRequired[List[ErrorTypedDict]]
     r"""Policies that had errors"""
 
@@ -3387,13 +3572,16 @@ class SubmitContentResponse(BaseModel):
     meta: Meta
     r"""Metadata about the moderation request"""
 
+    campaign: OptionalNullable[CampaignResponse] = UNSET
+    r"""What the campaign add-on found for this message. Only in the response when the request names a campaign and the add-on is switched on for the project. Null when the campaign is new with this message. Reports what was found; whether it decided the outcome is shown in `recommendation`."""
+
     errors: Optional[List[Error]] = None
     r"""Policies that had errors"""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):
-        optional_fields = set(["errors"])
-        nullable_fields = set(["author", "casebook"])
+        optional_fields = set(["campaign", "errors"])
+        nullable_fields = set(["author", "casebook", "campaign"])
         serialized = handler(self)
         m = {}
 
@@ -3453,7 +3641,11 @@ try:
 except NameError:
     pass
 try:
-    Guideline.model_rebuild()
+    CampaignRequest.model_rebuild()
+except NameError:
+    pass
+try:
+    SubmitContentGuideline.model_rebuild()
 except NameError:
     pass
 try:

@@ -1,0 +1,8 @@
+# UpdateChannelPoliciesRequestBody
+
+
+## Fields
+
+| Field                                                                                                                    | Type                                                                                                                     | Required                                                                                                                 | Description                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `policies`                                                                                                               | List[[models.UpdateChannelPoliciesPolicy](../models/updatechannelpoliciespolicy.md)]                                     | :heavy_check_mark:                                                                                                       | The policies to change. Policies you leave out keep their state. All changes are saved together, or none when one fails. |
