@@ -2614,7 +2614,7 @@ class Recommendation(BaseModel):
         return m
 
 
-Verdict = Union[
+SubmitContentVerdict = Union[
     Literal[
         "allow",
         "reject",
@@ -2636,7 +2636,7 @@ class Topic(BaseModel):
 
 
 class CasebookTypedDict(TypedDict):
-    verdict: Verdict
+    verdict: SubmitContentVerdict
     r"""The ruling your past decisions point to for this content."""
     similarity: float
     r"""How close the nearest matching case is, from 0 to 1. 1 means the content is identical to something you have already decided."""
@@ -2651,7 +2651,7 @@ class CasebookTypedDict(TypedDict):
 
 
 class Casebook(BaseModel):
-    verdict: Verdict
+    verdict: SubmitContentVerdict
     r"""The ruling your past decisions point to for this content."""
 
     similarity: float
@@ -2716,7 +2716,7 @@ Signal = Union[
 ]
 
 
-ClusterStatus = Union[
+CampaignClusterStatus = Union[
     Literal[
         "baseline",
         "pending",
@@ -2728,10 +2728,10 @@ ClusterStatus = Union[
 r"""baseline: what the campaign is expected to send. pending: a new group that no person decided yet. allowed: a person allowed it. rejected: a person rejected it, and its messages are rejected."""
 
 
-class ClusterTypedDict(TypedDict):
+class SubmitContentClusterTypedDict(TypedDict):
     id: str
     r"""The ID of the cluster."""
-    status: ClusterStatus
+    status: CampaignClusterStatus
     r"""baseline: what the campaign is expected to send. pending: a new group that no person decided yet. allowed: a person allowed it. rejected: a person rejected it, and its messages are rejected."""
     off_purpose: bool
     r"""The group does not fit the purpose of the campaign, as registered or learned."""
@@ -2739,11 +2739,11 @@ class ClusterTypedDict(TypedDict):
     r"""How similar the message is to what the campaign is expected to send, from 0 to 1, or null when there is nothing to compare with yet."""
 
 
-class Cluster(BaseModel):
+class SubmitContentCluster(BaseModel):
     id: str
     r"""The ID of the cluster."""
 
-    status: ClusterStatus
+    status: CampaignClusterStatus
     r"""baseline: what the campaign is expected to send. pending: a new group that no person decided yet. allowed: a person allowed it. rejected: a person rejected it, and its messages are rejected."""
 
     off_purpose: bool
@@ -2776,7 +2776,7 @@ class CampaignResponseTypedDict(TypedDict):
     r"""The status of the brand, or null when the campaign has none."""
     signals: List[Signal]
     r"""The campaign signals of the message: off_purpose (the message is in a group that does not fit the purpose of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`."""
-    cluster: Nullable[ClusterTypedDict]
+    cluster: Nullable[SubmitContentClusterTypedDict]
     r"""The group of similar messages of the campaign that this message is in, or null when it is in none yet."""
 
 
@@ -2793,7 +2793,7 @@ class CampaignResponse(BaseModel):
     signals: List[Signal]
     r"""The campaign signals of the message: off_purpose (the message is in a group that does not fit the purpose of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`."""
 
-    cluster: Nullable[Cluster]
+    cluster: Nullable[SubmitContentCluster]
     r"""The group of similar messages of the campaign that this message is in, or null when it is in none yet."""
 
     @model_serializer(mode="wrap")

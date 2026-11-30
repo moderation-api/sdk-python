@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: 9620bfba-8df9-4d0e-8796-8423b39f97f0
 management:
-  docChecksum: 44e03b2ba8e1cfb8a7b1a43f77e7e69a
+  docChecksum: 121c8c51b4e68a0741a2032b8a97c8a7
   docVersion: 1.1.0
   speakeasyVersion: internal
   generationVersion: internal
-  releaseVersion: 2.4.0
-  configChecksum: 3462f55ea591db361a8205c351e76575
+  releaseVersion: 2.5.0
+  configChecksum: 5309866911263a1478086962dab12ae9
   repoURL: https://github.com/moderation-api/sdk-python
   installationURL: https://github.com/moderation-api/sdk-python.git
   published: true
@@ -100,16 +100,18 @@ trackedFiles:
     last_write_checksum: sha1:32a6d78e7a5e2a8eb888260b4ede9bcd58ea27e5
   docs/models/bucket.md:
     last_write_checksum: sha1:df24d99e697de42164d0769adff95be2eda03e8c
+  docs/models/campaignclusterstatus.md:
+    last_write_checksum: sha1:be6ee0d19a2f8440687e35c9ec32882802d562de
   docs/models/campaignrequest.md:
     last_write_checksum: sha1:cb45e72ae7f0abc0558169d0c288257e426288c2
   docs/models/campaignresponse.md:
-    last_write_checksum: sha1:82056323233f9488eedba6e8974ecffc3f0ca17a
+    last_write_checksum: sha1:3640c77451776ef132f5b25a31e91c157f5d8356
   docs/models/campaignstatus.md:
     last_write_checksum: sha1:e9c481df73ccffd35cf07f2959f83a2694ddb7d7
   docs/models/cannabis.md:
     last_write_checksum: sha1:f2837d187a268df000bcd19928b2b2e75cdf187c
   docs/models/casebook.md:
-    last_write_checksum: sha1:06f2d38ae97a4fd3e1ac632ce85bd3ebd7e47fe8
+    last_write_checksum: sha1:19db7206c40dbd7caa780f6291548a4b725fe239
   docs/models/channel.md:
     last_write_checksum: sha1:94b9d242e36ac1ce5bce2d60c61f31fdba8cab02
   docs/models/channelcircumvention.md:
@@ -128,10 +130,6 @@ trackedFiles:
     last_write_checksum: sha1:b019db75a1906cd78f17d0053e6376bbbc94ee10
   docs/models/clientactionaction.md:
     last_write_checksum: sha1:e415818cc8226c05caf85ea7eddcc8e03e250aa2
-  docs/models/cluster.md:
-    last_write_checksum: sha1:7413033b600aadd6564a1af442ab9d1ec3592984
-  docs/models/clusterstatus.md:
-    last_write_checksum: sha1:fc1de1e9d505770a4cb5e09bcd82a6d9b0575b1f
   docs/models/codeabuse.md:
     last_write_checksum: sha1:333ee43a88629531a32a0a4ec3f7e9a78e31eae4
   docs/models/comparator.md:
@@ -207,9 +205,9 @@ trackedFiles:
   docs/models/createrulerequestbody.md:
     last_write_checksum: sha1:e6340cc3dbfce27e463876b95d685de345659f78
   docs/models/createwebhookeventtyperequest.md:
-    last_write_checksum: sha1:6cdd6e585c43838aeabce0a0fd7b011d379d0f2a
+    last_write_checksum: sha1:427ee594289a7166aa88df9a30b1bbb75e1dacb1
   docs/models/createwebhookeventtyperesponse.md:
-    last_write_checksum: sha1:0a604e50578f61dfea4d7248bd12e03b126428ea
+    last_write_checksum: sha1:e0e61a7b6947f079734d9bdfda1000d4469c5b0a
   docs/models/createwebhookpayloadversion.md:
     last_write_checksum: sha1:fc2b9c87fa4930fea544ebf72a0491d9ee5c2c77
   docs/models/createwebhookrequest.md:
@@ -415,7 +413,7 @@ trackedFiles:
   docs/models/getrulerequest.md:
     last_write_checksum: sha1:5a2afbee0a21885f7b739b522df213e9da18cccf
   docs/models/getwebhookeventtype.md:
-    last_write_checksum: sha1:2c8b1d5bb03b136c6553b17e5bdd00b830e7a394
+    last_write_checksum: sha1:56f5ad83cb8b426154f3e6944a2e6763f449a0fc
   docs/models/getwebhookpayloadversion.md:
     last_write_checksum: sha1:60b692ba995e47aa4a6207788a11c118717b48b9
   docs/models/getwebhookrequest.md:
@@ -517,7 +515,7 @@ trackedFiles:
   docs/models/listwebhooksdata.md:
     last_write_checksum: sha1:429716b17fa368d72aacf324cce21a446ec03b43
   docs/models/listwebhookseventtype.md:
-    last_write_checksum: sha1:c056714bd9a7d55dfbe514b72440bcc06f5ebf2e
+    last_write_checksum: sha1:70ebeca614dd4d782341786cfedb5c515acbee2d
   docs/models/listwebhookspayloadversion.md:
     last_write_checksum: sha1:1e5703533be94f7611a849073310f8472c877b45
   docs/models/listwebhooksrequest.md:
@@ -742,6 +740,8 @@ trackedFiles:
     last_write_checksum: sha1:be69cae997d0a7a8ee1f603f20a89db0f29d63bd
   docs/models/submitcontentclientaction.md:
     last_write_checksum: sha1:d0b44584a4955f0750c32af575c67e33133e1b11
+  docs/models/submitcontentcluster.md:
+    last_write_checksum: sha1:6ed0fa4feb0113fbe0adb8957a9664e788390d7d
   docs/models/submitcontentguideline.md:
     last_write_checksum: sha1:3f08db45cba768db6904916207758beb5f28b099
   docs/models/submitcontentlabel.md:
@@ -766,6 +766,8 @@ trackedFiles:
     last_write_checksum: sha1:05eb0efa74f798971e34f40eecf67eb9bfe9e9c3
   docs/models/submitcontentvalue.md:
     last_write_checksum: sha1:1d9053d4039aba181a819f11345d9a1c978903dc
+  docs/models/submitcontentverdict.md:
+    last_write_checksum: sha1:5ed3bb88b29159c95a0f2859a864113bd653082a
   docs/models/suspendauthorrequest.md:
     last_write_checksum: sha1:b38150d96529a0523edadc9d49dac4c95340b9a8
   docs/models/suspendauthorrequestbody.md:
@@ -891,9 +893,9 @@ trackedFiles:
   docs/models/updaterulerequestbody.md:
     last_write_checksum: sha1:8a658e5ddb9e86c488fca15bb4cc389d110622ee
   docs/models/updatewebhookeventtyperequest.md:
-    last_write_checksum: sha1:cc9b3d6c2c854021ccdea11088d096805575b7f5
+    last_write_checksum: sha1:23e5020926d0e30915c9050063bd44568b7d2166
   docs/models/updatewebhookeventtyperesponse.md:
-    last_write_checksum: sha1:9a54b94a3f17baae6dd6d30679556c5790f79589
+    last_write_checksum: sha1:908b9b2e1541f427c03c12bb27d19837ec8deaa7
   docs/models/updatewebhookpayloadversion.md:
     last_write_checksum: sha1:3fb625590fd0e45de0ed945c6de287de6a411202
   docs/models/updatewebhookrequest.md:
@@ -918,8 +920,6 @@ trackedFiles:
     last_write_checksum: sha1:a467fd73c14b6e96363a76026e147262445a8043
   docs/models/utils/retryconfig.md:
     last_write_checksum: sha1:562c0f21e308ad10c27f85f75704c15592c6929d
-  docs/models/verdict.md:
-    last_write_checksum: sha1:cfd45be70ec09d5a0b63b1dc6e464b045cceb4a8
   docs/models/videorequest.md:
     last_write_checksum: sha1:d2b29e49555d9e547978deba766ff723eed0b67c
   docs/models/videoresponse.md:
@@ -973,7 +973,7 @@ trackedFiles:
   pylintrc:
     last_write_checksum: sha1:235778cedebbd1ed182050e22505ea45e9b3186a
   pyproject.toml:
-    last_write_checksum: sha1:fadd5a8ac4381f7750f27230154d98f05c882d0b
+    last_write_checksum: sha1:5ba08f576926324e0f016d190ee83c76e6d8c61e
   scripts/prepare_readme.py:
     last_write_checksum: sha1:7b330dc0eb57c916a1158fd90c6227f8dc517c83
   scripts/publish.sh:
@@ -987,7 +987,7 @@ trackedFiles:
   src/moderation_api/_hooks/types.py:
     last_write_checksum: sha1:bb2a67c388c536a910bd205bd9582065c5d2de39
   src/moderation_api/_version.py:
-    last_write_checksum: sha1:b90deef1c7258cbc0990026770e32d80dcfafa55
+    last_write_checksum: sha1:5b410a7a72dbdd8d27c2b589a2cb5fe3015d9a8f
   src/moderation_api/account.py:
     last_write_checksum: sha1:184d7da98d57398f23b83a572d3105e361ba430f
   src/moderation_api/actions.py:
@@ -1037,7 +1037,7 @@ trackedFiles:
   src/moderation_api/items.py:
     last_write_checksum: sha1:97feeb2f9ecb3986e6bd01e5ebc2268b2c91e677
   src/moderation_api/models/__init__.py:
-    last_write_checksum: sha1:0703c1cb4e44624a5c44f0a6f1073c1cbcbad063
+    last_write_checksum: sha1:995add4b00abfd0126caa7a85c37a011aeb23515
   src/moderation_api/models/addwordlistwordsop.py:
     last_write_checksum: sha1:45d3dd92a286fa5b17f4eb79b5ed12062d019f4d
   src/moderation_api/models/allowcontentop.py:
@@ -1073,7 +1073,7 @@ trackedFiles:
   src/moderation_api/models/createruleop.py:
     last_write_checksum: sha1:80e97d05a246faa9f87b9ce32f8cd4caadc3bc4e
   src/moderation_api/models/createwebhookop.py:
-    last_write_checksum: sha1:9b21670eafa242702f8a7cc543b1b9081e95fe1f
+    last_write_checksum: sha1:3d2119529637a6ccae8281d70bde82ad8b82a949
   src/moderation_api/models/createwordlistop.py:
     last_write_checksum: sha1:dafc36a83b0e7043b883e2d8dfd9304ecbef9a53
   src/moderation_api/models/deleteactionop.py:
@@ -1135,7 +1135,7 @@ trackedFiles:
   src/moderation_api/models/getruleop.py:
     last_write_checksum: sha1:a4eb921098019a6ba2c85d31216f4c119269959b
   src/moderation_api/models/getwebhookop.py:
-    last_write_checksum: sha1:b95ed0cd15a4b280727db23139a11903161e92b5
+    last_write_checksum: sha1:c920e74738f66bbe9b1d6c13f567dc23ad5dddc0
   src/moderation_api/models/getwebhooksecretop.py:
     last_write_checksum: sha1:fcc1daba7bf3cdc955e2c71d8b612ddef42a4514
   src/moderation_api/models/getwordlistembeddingstatusop.py:
@@ -1159,7 +1159,7 @@ trackedFiles:
   src/moderation_api/models/listrulesop.py:
     last_write_checksum: sha1:32be48e0a68bca13e8287003e010a325b5bb5cd9
   src/moderation_api/models/listwebhooksop.py:
-    last_write_checksum: sha1:513b6d9b7b8c86d93452fe10f01c3df6e7bbb727
+    last_write_checksum: sha1:39ee83e56f8c1f6c3271b6aa32f3806cc957dd93
   src/moderation_api/models/listwordlistsop.py:
     last_write_checksum: sha1:40dd2840356e753f6b855b6e5537e43ffc5f8bb3
   src/moderation_api/models/notfounderror.py:
@@ -1203,7 +1203,7 @@ trackedFiles:
   src/moderation_api/models/simulaterulesop.py:
     last_write_checksum: sha1:f784bf5b9fb5c29e35af8e227394e6f908da7ac0
   src/moderation_api/models/submitcontentop.py:
-    last_write_checksum: sha1:710259564c731920dce8425ba2cd4509f6692d94
+    last_write_checksum: sha1:1280bdb4218b227a7d7b8c8285ba887f9222770c
   src/moderation_api/models/suspendauthorop.py:
     last_write_checksum: sha1:16ac1063324d990bb67359ec71ef772f5673db2c
   src/moderation_api/models/unblockauthorop.py:
@@ -1227,7 +1227,7 @@ trackedFiles:
   src/moderation_api/models/updateruleop.py:
     last_write_checksum: sha1:942bd3bd7e96fe41380d45a44efced9fd8fde721
   src/moderation_api/models/updatewebhookop.py:
-    last_write_checksum: sha1:48de08773e7f5d13d92bf33e77ae2648a68eb339
+    last_write_checksum: sha1:d2c30a3a796f98aa5cbef432ddc9434125e99e74
   src/moderation_api/models/updatewordlistop.py:
     last_write_checksum: sha1:4099914edf5402aa17e81d993ef4d4fd89d310bc
   src/moderation_api/models/upgradechannelpolicyop.py:

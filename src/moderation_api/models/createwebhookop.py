@@ -28,6 +28,15 @@ CreateWebhookEventTypeRequest = Literal[
     "AUTHOR_UPDATED",
     "AUTHOR_TRUST_LEVEL_CHANGED",
     "AUTHOR_ACTION",
+    "CAMPAIGN_PAUSED",
+    "CAMPAIGN_RESUMED",
+    "BRAND_BLOCKED",
+    "BRAND_ENABLED",
+    "CAMPAIGN_CLUSTER_NEW",
+    "CAMPAIGN_CLUSTER_ALLOWED",
+    "CAMPAIGN_CLUSTER_REJECTED",
+    "CAMPAIGN_NEW_BRAND_NAME",
+    "CAMPAIGN_NEW_WEBSITE",
 ]
 
 
@@ -132,6 +141,15 @@ CreateWebhookEventTypeResponse = Union[
         "AUTHOR_UPDATED",
         "AUTHOR_TRUST_LEVEL_CHANGED",
         "AUTHOR_ACTION",
+        "CAMPAIGN_PAUSED",
+        "CAMPAIGN_RESUMED",
+        "BRAND_BLOCKED",
+        "BRAND_ENABLED",
+        "CAMPAIGN_CLUSTER_NEW",
+        "CAMPAIGN_CLUSTER_ALLOWED",
+        "CAMPAIGN_CLUSTER_REJECTED",
+        "CAMPAIGN_NEW_BRAND_NAME",
+        "CAMPAIGN_NEW_WEBSITE",
     ],
     UnrecognizedStr,
 ]
