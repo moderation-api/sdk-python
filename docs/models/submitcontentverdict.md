@@ -1,14 +1,14 @@
-# Verdict
+# SubmitContentVerdict
 
 The ruling your past decisions point to for this content.
 
 ## Example Usage
 
 ```python
-from moderation_api.models import Verdict
+from moderation_api.models import SubmitContentVerdict
 
 # Open enum: unrecognized values are captured as UnrecognizedStr
-value: Verdict = "allow"
+value: SubmitContentVerdict = "allow"
 ```
 
 
