@@ -1,12 +1,12 @@
-# ActionRequest
+# ClientActionAction
 
 Your recommendation for the content: allow, review, or reject.
 
 ## Example Usage
 
 ```python
-from moderation_api.models import ActionRequest
-value: ActionRequest = "review"
+from moderation_api.models import ClientActionAction
+value: ClientActionAction = "review"
 ```
 
 

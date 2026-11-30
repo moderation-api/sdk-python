@@ -74,14 +74,14 @@ GetAnalyticsAutomationRangeResponse = Union[
 r"""The time window of the numbers."""
 
 
-class RuleTypedDict(TypedDict):
+class GetAnalyticsAutomationRuleTypedDict(TypedDict):
     name: str
     r"""The rule name. \"Other rules\" holds all rules after the largest ones."""
     count: int
     r"""Flagged requests that this rule settled."""
 
 
-class Rule(BaseModel):
+class GetAnalyticsAutomationRule(BaseModel):
     name: str
     r"""The rule name. \"Other rules\" holds all rules after the largest ones."""
 
@@ -117,7 +117,7 @@ class GetAnalyticsAutomationResponseTypedDict(TypedDict):
     r"""Review queue items from this window that are still open."""
     casebook_overrulings: int
     r"""Requests where the casebook decision was different from the decision based on severity."""
-    rules: List[RuleTypedDict]
+    rules: List[GetAnalyticsAutomationRuleTypedDict]
     r"""The rules that settled flagged requests without review, largest first. The 5 largest have their own entry. The casebook is one of the rules."""
 
 
@@ -164,7 +164,7 @@ class GetAnalyticsAutomationResponse(BaseModel):
     casebook_overrulings: Annotated[int, pydantic.Field(alias="casebookOverrulings")]
     r"""Requests where the casebook decision was different from the decision based on severity."""
 
-    rules: List[Rule]
+    rules: List[GetAnalyticsAutomationRule]
     r"""The rules that settled flagged requests without review, largest first. The 5 largest have their own entry. The casebook is one of the rules."""
 
     @model_serializer(mode="wrap")

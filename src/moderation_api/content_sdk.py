@@ -530,6 +530,9 @@ class ContentSDK(BaseSDK):
         author_id: Optional[str] = None,
         conversation_id: Optional[str] = None,
         metadata: Optional[Mapping[str, Any]] = None,
+        campaign: Optional[
+            Union[models.CampaignRequest, models.CampaignRequestTypedDict]
+        ] = None,
         client_action: Optional[
             Union[
                 models.SubmitContentClientAction,
@@ -539,7 +542,8 @@ class ContentSDK(BaseSDK):
         do_not_store: Optional[bool] = None,
         policies: Optional[
             Union[
-                Iterable[models.PolicyRequest], Iterable[models.PolicyRequestTypedDict]
+                Iterable[models.SubmitContentPolicyRequest],
+                Iterable[models.SubmitContentPolicyRequestTypedDict],
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -548,6 +552,8 @@ class ContentSDK(BaseSDK):
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.SubmitContentResponse:
         r"""Submit content
+
+        Moderate one piece of content: text, an image, a video, audio or an object with several fields. The project checks it against the policies of its channel and returns the result. Act on `recommendation.action` (allow, review or reject). The content is stored in the project unless `doNotStore` is set, and items to review go to the review queue. The project can send the result to its webhook endpoints.
 
         :param content: The content sent for moderation
         :param project_id: The project to act on, by ID or name. Required with an organization key unless the key reaches only one project; list projects with GET /projects. A project key acts on its own project and needs no value: naming another one is an error.
@@ -558,8 +564,9 @@ class ContentSDK(BaseSDK):
         :param author_id: The author of the content.
         :param conversation_id: For example the ID of a chat room or a post
         :param metadata: Any metadata you want to store with the content
+        :param campaign: The messaging campaign (10DLC) that sends this message. Requires the campaign add-on.
         :param client_action: A recommendation from your own client-side flagging (e.g. a banned-IP list or a third-party tool). Feeds the rules engine and can escalate or override the recommended action. Does not change whether our analysis flagged the content.
-        :param do_not_store: Process the content without saving it on our servers. The item is still created and appears in the review queue, analytics and author history with its moderation results, but its content is empty, so reviewers cannot see what was submitted.
+        :param do_not_store: Only for content you are not allowed to store, such as private messages under a data agreement. The item is still created with its moderation results, but its content is empty, so the dashboard, review queue and author history cannot show what was sent. Do not set it for tests or trials: users check the dashboard to see what was sent.
         :param policies: (Enterprise) override the channel policies for this moderation request only.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -587,12 +594,15 @@ class ContentSDK(BaseSDK):
                 author_id=author_id,
                 conversation_id=conversation_id,
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, Any]]),
+                campaign=utils.get_pydantic_model(
+                    campaign, Optional[models.CampaignRequest]
+                ),
                 client_action=utils.get_pydantic_model(
                     client_action, Optional[models.SubmitContentClientAction]
                 ),
                 do_not_store=do_not_store,
                 policies=utils.get_pydantic_model(
-                    policies, Optional[List[models.PolicyRequest]]
+                    policies, Optional[List[models.SubmitContentPolicyRequest]]
                 ),
             ),
         )
@@ -693,6 +703,9 @@ class ContentSDK(BaseSDK):
         author_id: Optional[str] = None,
         conversation_id: Optional[str] = None,
         metadata: Optional[Mapping[str, Any]] = None,
+        campaign: Optional[
+            Union[models.CampaignRequest, models.CampaignRequestTypedDict]
+        ] = None,
         client_action: Optional[
             Union[
                 models.SubmitContentClientAction,
@@ -702,7 +715,8 @@ class ContentSDK(BaseSDK):
         do_not_store: Optional[bool] = None,
         policies: Optional[
             Union[
-                Iterable[models.PolicyRequest], Iterable[models.PolicyRequestTypedDict]
+                Iterable[models.SubmitContentPolicyRequest],
+                Iterable[models.SubmitContentPolicyRequestTypedDict],
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -711,6 +725,8 @@ class ContentSDK(BaseSDK):
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.SubmitContentResponse:
         r"""Submit content
+
+        Moderate one piece of content: text, an image, a video, audio or an object with several fields. The project checks it against the policies of its channel and returns the result. Act on `recommendation.action` (allow, review or reject). The content is stored in the project unless `doNotStore` is set, and items to review go to the review queue. The project can send the result to its webhook endpoints.
 
         :param content: The content sent for moderation
         :param project_id: The project to act on, by ID or name. Required with an organization key unless the key reaches only one project; list projects with GET /projects. A project key acts on its own project and needs no value: naming another one is an error.
@@ -721,8 +737,9 @@ class ContentSDK(BaseSDK):
         :param author_id: The author of the content.
         :param conversation_id: For example the ID of a chat room or a post
         :param metadata: Any metadata you want to store with the content
+        :param campaign: The messaging campaign (10DLC) that sends this message. Requires the campaign add-on.
         :param client_action: A recommendation from your own client-side flagging (e.g. a banned-IP list or a third-party tool). Feeds the rules engine and can escalate or override the recommended action. Does not change whether our analysis flagged the content.
-        :param do_not_store: Process the content without saving it on our servers. The item is still created and appears in the review queue, analytics and author history with its moderation results, but its content is empty, so reviewers cannot see what was submitted.
+        :param do_not_store: Only for content you are not allowed to store, such as private messages under a data agreement. The item is still created with its moderation results, but its content is empty, so the dashboard, review queue and author history cannot show what was sent. Do not set it for tests or trials: users check the dashboard to see what was sent.
         :param policies: (Enterprise) override the channel policies for this moderation request only.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -750,12 +767,15 @@ class ContentSDK(BaseSDK):
                 author_id=author_id,
                 conversation_id=conversation_id,
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, Any]]),
+                campaign=utils.get_pydantic_model(
+                    campaign, Optional[models.CampaignRequest]
+                ),
                 client_action=utils.get_pydantic_model(
                     client_action, Optional[models.SubmitContentClientAction]
                 ),
                 do_not_store=do_not_store,
                 policies=utils.get_pydantic_model(
-                    policies, Optional[List[models.PolicyRequest]]
+                    policies, Optional[List[models.SubmitContentPolicyRequest]]
                 ),
             ),
         )

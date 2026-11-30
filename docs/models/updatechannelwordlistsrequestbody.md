@@ -1,0 +1,8 @@
+# UpdateChannelWordlistsRequestBody
+
+
+## Fields
+
+| Field                                                                                                                      | Type                                                                                                                       | Required                                                                                                                   | Description                                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `wordlists`                                                                                                                | List[[models.UpdateChannelWordlistsWordlist](../models/updatechannelwordlistswordlist.md)]                                 | :heavy_check_mark:                                                                                                         | The wordlists to change. Wordlists you leave out keep their state. All changes are saved together, or none when one fails. |

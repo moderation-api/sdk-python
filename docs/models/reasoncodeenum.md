@@ -25,3 +25,6 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"rule_fallback"`
 - `"client_override"`
 - `"casebook_match"`
+- `"campaign_drift"`
+- `"campaign_paused"`
+- `"brand_block"`

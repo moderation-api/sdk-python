@@ -46,6 +46,27 @@ TranscriptionQuality = Union[
 r"""Trade-off between transcription speed and accuracy."""
 
 
+RuleEvaluationMode = Union[
+    Literal[
+        "MOST_RESTRICTIVE",
+        "FIRST_MATCH",
+    ],
+    UnrecognizedStr,
+]
+r"""`FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins."""
+
+
+RuleDefaultAction = Union[
+    Literal[
+        "review",
+        "allow",
+        "reject",
+    ],
+    UnrecognizedStr,
+]
+r"""The action when no rule matches."""
+
+
 class ChannelTypedDict(TypedDict):
     id: str
     r"""The ID of the channel."""
@@ -84,6 +105,20 @@ class ChannelTypedDict(TypedDict):
     r"""The most frames moderated per video."""
     spread_frames: bool
     r"""Whether frames are spread evenly across the whole video."""
+    rule_evaluation_mode: RuleEvaluationMode
+    r"""`FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins."""
+    rule_default_action: RuleDefaultAction
+    r"""The action when no rule matches."""
+    severity_triage_enabled: bool
+    r"""Whether the severity score decides the action after the custom rules: reject at `severityThresholdBlock`, review at `severityThresholdReview`."""
+    severity_threshold_review: int
+    r"""The severity score (0 to 100) at which content goes to review."""
+    severity_threshold_block: int
+    r"""The severity score (0 to 100) at which content is rejected."""
+    casebook_rule_enabled: bool
+    r"""Whether the project's casebook (past moderator decisions on similar content) decides the action on this channel. Needs a plan with the casebook."""
+    casebook_rule_position: Nullable[int]
+    r"""Where the casebook rule runs: the number of custom rules that run before it. Null runs it after all custom rules, just before severity triage."""
     created_at: str
     r"""When the channel was created."""
     updated_at: str
@@ -162,6 +197,39 @@ class Channel(BaseModel):
 
     spread_frames: Annotated[bool, pydantic.Field(alias="spreadFrames")]
     r"""Whether frames are spread evenly across the whole video."""
+
+    rule_evaluation_mode: Annotated[
+        RuleEvaluationMode, pydantic.Field(alias="ruleEvaluationMode")
+    ]
+    r"""`FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins."""
+
+    rule_default_action: Annotated[
+        RuleDefaultAction, pydantic.Field(alias="ruleDefaultAction")
+    ]
+    r"""The action when no rule matches."""
+
+    severity_triage_enabled: Annotated[
+        bool, pydantic.Field(alias="severityTriageEnabled")
+    ]
+    r"""Whether the severity score decides the action after the custom rules: reject at `severityThresholdBlock`, review at `severityThresholdReview`."""
+
+    severity_threshold_review: Annotated[
+        int, pydantic.Field(alias="severityThresholdReview")
+    ]
+    r"""The severity score (0 to 100) at which content goes to review."""
+
+    severity_threshold_block: Annotated[
+        int, pydantic.Field(alias="severityThresholdBlock")
+    ]
+    r"""The severity score (0 to 100) at which content is rejected."""
+
+    casebook_rule_enabled: Annotated[bool, pydantic.Field(alias="casebookRuleEnabled")]
+    r"""Whether the project's casebook (past moderator decisions on similar content) decides the action on this channel. Needs a plan with the casebook."""
+
+    casebook_rule_position: Annotated[
+        Nullable[int], pydantic.Field(alias="casebookRulePosition")
+    ]
+    r"""Where the casebook rule runs: the number of custom rules that run before it. Null runs it after all custom rules, just before severity triage."""
 
     created_at: Annotated[str, pydantic.Field(alias="createdAt")]
     r"""When the channel was created."""

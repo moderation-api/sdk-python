@@ -1,4 +1,4 @@
-# PolicyRequest
+# SubmitContentPolicyRequest
 
 
 ## Supported Types
@@ -237,9 +237,9 @@ value: models.URLMasking = /* values here */
 value: models.URLRisk = /* values here */
 ```
 
-### `models.Guideline`
+### `models.SubmitContentGuideline`
 
 ```python
-value: models.Guideline = /* values here */
+value: models.SubmitContentGuideline = /* values here */
 ```
 

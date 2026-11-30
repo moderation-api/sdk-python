@@ -1,0 +1,12 @@
+# UpdateChannelGuidelinesGuideline
+
+
+## Fields
+
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `key`                                                                      | *str*                                                                      | :heavy_check_mark:                                                         | The guideline key. A new key adds a guideline; an existing key changes it. |
+| `enabled`                                                                  | *bool*                                                                     | :heavy_check_mark:                                                         | True adds or keeps the guideline. False deletes it, with its instructions. |
+| `instructions`                                                             | *Optional[str]*                                                            | :heavy_minus_sign:                                                         | What the guideline flags. Needed for a new guideline.                      |
+| `flag`                                                                     | *Optional[bool]*                                                           | :heavy_minus_sign:                                                         | Whether the policy flags content. When false, the policy only scores it.   |
+| `threshold`                                                                | *OptionalNullable[float]*                                                  | :heavy_minus_sign:                                                         | The score (0 to 1) at which it flags. Null goes back to the model default. |

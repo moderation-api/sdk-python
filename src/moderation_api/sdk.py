@@ -24,9 +24,10 @@ if TYPE_CHECKING:
     from moderation_api.feedback import Feedback
     from moderation_api.projects import Projects
     from moderation_api.queue_sdk import QueueSDK
+    from moderation_api.rules import Rules
     from moderation_api.webhooks import Webhooks
     from moderation_api.webhooksecret import WebhookSecret
-    from moderation_api.wordlist import Wordlist
+    from moderation_api.wordlist_sdk import WordlistSDK
 
 
 class ModerationAPI(BaseSDK):
@@ -43,9 +44,10 @@ class ModerationAPI(BaseSDK):
     webhooks: "Webhooks"
     webhook_secret: "WebhookSecret"
     account: "Account"
-    wordlist: "Wordlist"
+    wordlist: "WordlistSDK"
     projects: "Projects"
     channels: "Channels"
+    rules: "Rules"
     _sub_sdk_map = {
         "analytics": ("moderation_api.analytics", "Analytics"),
         "authors": ("moderation_api.authors", "Authors"),
@@ -56,9 +58,10 @@ class ModerationAPI(BaseSDK):
         "webhooks": ("moderation_api.webhooks", "Webhooks"),
         "webhook_secret": ("moderation_api.webhooksecret", "WebhookSecret"),
         "account": ("moderation_api.account", "Account"),
-        "wordlist": ("moderation_api.wordlist", "Wordlist"),
+        "wordlist": ("moderation_api.wordlist_sdk", "WordlistSDK"),
         "projects": ("moderation_api.projects", "Projects"),
         "channels": ("moderation_api.channels", "Channels"),
+        "rules": ("moderation_api.rules", "Rules"),
     }
 
     def __init__(
