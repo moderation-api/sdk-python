@@ -298,10 +298,10 @@ r"""The meta type of content being moderated"""
 
 
 class CampaignRequestTypedDict(TypedDict):
-    r"""The messaging campaign (10DLC) that sends this message. Requires the campaign add-on."""
+    r"""The messaging campaign (10DLC) that sends this message. Requires the campaign add-on. Create the campaign with `POST /campaigns` first, so its messages are checked against its registration from the first message."""
 
     id: str
-    r"""Your ID for the campaign, for example the TCR campaign ID. The campaign is created the first time we see it."""
+    r"""Your ID for the campaign, for example the TCR campaign ID. Create the campaign with `POST /campaigns` before its first message. An unknown ID creates a campaign with no registration."""
     brand_id: NotRequired[str]
     r"""Your ID for the brand that owns the campaign, for example the TCR brand ID."""
     account_id: NotRequired[str]
@@ -311,10 +311,10 @@ class CampaignRequestTypedDict(TypedDict):
 
 
 class CampaignRequest(BaseModel):
-    r"""The messaging campaign (10DLC) that sends this message. Requires the campaign add-on."""
+    r"""The messaging campaign (10DLC) that sends this message. Requires the campaign add-on. Create the campaign with `POST /campaigns` first, so its messages are checked against its registration from the first message."""
 
     id: str
-    r"""Your ID for the campaign, for example the TCR campaign ID. The campaign is created the first time we see it."""
+    r"""Your ID for the campaign, for example the TCR campaign ID. Create the campaign with `POST /campaigns` before its first message. An unknown ID creates a campaign with no registration."""
 
     brand_id: Annotated[Optional[str], pydantic.Field(alias="brandId")] = None
     r"""Your ID for the brand that owns the campaign, for example the TCR brand ID."""
@@ -2017,7 +2017,7 @@ class SubmitContentRequestBodyTypedDict(TypedDict):
     metadata: NotRequired[Dict[str, Any]]
     r"""Any metadata you want to store with the content"""
     campaign: NotRequired[CampaignRequestTypedDict]
-    r"""The messaging campaign (10DLC) that sends this message. Requires the campaign add-on."""
+    r"""The messaging campaign (10DLC) that sends this message. Requires the campaign add-on. Create the campaign with `POST /campaigns` first, so its messages are checked against its registration from the first message."""
     client_action: NotRequired[SubmitContentClientActionTypedDict]
     r"""A recommendation from your own client-side flagging (e.g. a banned-IP list or a third-party tool). Feeds the rules engine and can escalate or override the recommended action. Does not change whether our analysis flagged the content."""
     do_not_store: NotRequired[bool]
@@ -2056,7 +2056,7 @@ class SubmitContentRequestBody(BaseModel):
     r"""Any metadata you want to store with the content"""
 
     campaign: Optional[CampaignRequest] = None
-    r"""The messaging campaign (10DLC) that sends this message. Requires the campaign add-on."""
+    r"""The messaging campaign (10DLC) that sends this message. Requires the campaign add-on. Create the campaign with `POST /campaigns` first, so its messages are checked against its registration from the first message."""
 
     client_action: Annotated[
         Optional[SubmitContentClientAction], pydantic.Field(alias="clientAction")
@@ -2734,7 +2734,7 @@ class SubmitContentClusterTypedDict(TypedDict):
     status: CampaignClusterStatus
     r"""baseline: what the campaign is expected to send. pending: a new group that no person decided yet. allowed: a person allowed it. rejected: a person rejected it, and its messages are rejected."""
     off_purpose: bool
-    r"""The group does not fit the purpose of the campaign, as registered or learned."""
+    r"""The group does not fit the registered description of the campaign. Always false when the campaign has no registered description."""
     baseline_similarity: Nullable[float]
     r"""How similar the message is to what the campaign is expected to send, from 0 to 1, or null when there is nothing to compare with yet."""
 
@@ -2747,7 +2747,7 @@ class SubmitContentCluster(BaseModel):
     r"""baseline: what the campaign is expected to send. pending: a new group that no person decided yet. allowed: a person allowed it. rejected: a person rejected it, and its messages are rejected."""
 
     off_purpose: bool
-    r"""The group does not fit the purpose of the campaign, as registered or learned."""
+    r"""The group does not fit the registered description of the campaign. Always false when the campaign has no registered description."""
 
     baseline_similarity: Nullable[float]
     r"""How similar the message is to what the campaign is expected to send, from 0 to 1, or null when there is nothing to compare with yet."""
@@ -2775,7 +2775,7 @@ class CampaignResponseTypedDict(TypedDict):
     brand_status: Nullable[BrandStatus]
     r"""The status of the brand, or null when the campaign has none."""
     signals: List[Signal]
-    r"""The campaign signals of the message: off_purpose (the message is in a group that does not fit the purpose of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`."""
+    r"""The campaign signals of the message: off_purpose (the message is in a group that does not fit the registered description of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`."""
     cluster: Nullable[SubmitContentClusterTypedDict]
     r"""The group of similar messages of the campaign that this message is in, or null when it is in none yet."""
 
@@ -2791,7 +2791,7 @@ class CampaignResponse(BaseModel):
     r"""The status of the brand, or null when the campaign has none."""
 
     signals: List[Signal]
-    r"""The campaign signals of the message: off_purpose (the message is in a group that does not fit the purpose of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`."""
+    r"""The campaign signals of the message: off_purpose (the message is in a group that does not fit the registered description of the campaign), sender_missing, sender_similar, sender_mismatch (the sender name), url_not_declared, url_mismatch (the links). They are also the labels of the `campaign` policy in `policies`."""
 
     cluster: Nullable[SubmitContentCluster]
     r"""The group of similar messages of the campaign that this message is in, or null when it is in none yet."""

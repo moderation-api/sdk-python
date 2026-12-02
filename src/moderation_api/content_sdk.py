@@ -564,7 +564,7 @@ class ContentSDK(BaseSDK):
         :param author_id: The author of the content.
         :param conversation_id: For example the ID of a chat room or a post
         :param metadata: Any metadata you want to store with the content
-        :param campaign: The messaging campaign (10DLC) that sends this message. Requires the campaign add-on.
+        :param campaign: The messaging campaign (10DLC) that sends this message. Requires the campaign add-on. Create the campaign with `POST /campaigns` first, so its messages are checked against its registration from the first message.
         :param client_action: A recommendation from your own client-side flagging (e.g. a banned-IP list or a third-party tool). Feeds the rules engine and can escalate or override the recommended action. Does not change whether our analysis flagged the content.
         :param do_not_store: Only for content you are not allowed to store, such as private messages under a data agreement. The item is still created with its moderation results, but its content is empty, so the dashboard, review queue and author history cannot show what was sent. Do not set it for tests or trials: users check the dashboard to see what was sent.
         :param policies: (Enterprise) override the channel policies for this moderation request only.
@@ -737,7 +737,7 @@ class ContentSDK(BaseSDK):
         :param author_id: The author of the content.
         :param conversation_id: For example the ID of a chat room or a post
         :param metadata: Any metadata you want to store with the content
-        :param campaign: The messaging campaign (10DLC) that sends this message. Requires the campaign add-on.
+        :param campaign: The messaging campaign (10DLC) that sends this message. Requires the campaign add-on. Create the campaign with `POST /campaigns` first, so its messages are checked against its registration from the first message.
         :param client_action: A recommendation from your own client-side flagging (e.g. a banned-IP list or a third-party tool). Feeds the rules engine and can escalate or override the recommended action. Does not change whether our analysis flagged the content.
         :param do_not_store: Only for content you are not allowed to store, such as private messages under a data agreement. The item is still created with its moderation results, but its content is empty, so the dashboard, review queue and author history cannot show what was sent. Do not set it for tests or trials: users check the dashboard to see what was sent.
         :param policies: (Enterprise) override the channel policies for this moderation request only.

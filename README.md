@@ -371,6 +371,22 @@ Create the organization client only where you manage projects and channels, for 
 * [suspend](docs/sdks/authors/README.md#suspend) - Suspend author
 * [unblock](docs/sdks/authors/README.md#unblock) - Unblock author
 
+### [Brands](docs/sdks/brands/README.md)
+
+* [list](docs/sdks/brands/README.md#list) - List brands
+* [create](docs/sdks/brands/README.md#create) - Create a brand
+* [retrieve](docs/sdks/brands/README.md#retrieve) - Get a brand
+* [update](docs/sdks/brands/README.md#update) - Update a brand
+* [delete](docs/sdks/brands/README.md#delete) - Delete a brand
+
+### [Campaigns](docs/sdks/campaigns/README.md)
+
+* [list](docs/sdks/campaigns/README.md#list) - List campaigns
+* [create](docs/sdks/campaigns/README.md#create) - Create a campaign
+* [retrieve](docs/sdks/campaigns/README.md#retrieve) - Get a campaign
+* [update](docs/sdks/campaigns/README.md#update) - Update a campaign
+* [delete](docs/sdks/campaigns/README.md#delete) - Delete a campaign
+
 ### [Channels](docs/sdks/channels/README.md)
 
 * [list](docs/sdks/channels/README.md#list) - List channels
@@ -597,9 +613,8 @@ with ModerationAPI(
 * [`ModerationAPIError`](./src/moderation_api/errors/moderationapierror.py): The base class for HTTP error responses.
   * [`AuthenticationError`](./src/moderation_api/errors/authenticationerror.py): The API key is missing, invalid or revoked. Status code `401`.
   * [`RateLimitError`](./src/moderation_api/errors/ratelimiterror.py): Too many requests. Retry after the number of seconds in the `Retry-After` header. Status code `429`.
-  * [`NotFoundError`](./src/moderation_api/errors/notfounderror.py): The resource does not exist or the key cannot see it. Status code `404`. *
 
-<details><summary>Less common errors (9)</summary>
+<details><summary>Less common errors (10)</summary>
 
 <br />
 
@@ -610,10 +625,11 @@ with ModerationAPI(
 
 
 **Inherit from [`ModerationAPIError`](./src/moderation_api/errors/moderationapierror.py)**:
-* [`BadRequestError`](./src/moderation_api/errors/badrequesterror.py): The request is malformed or a parameter is invalid. Status code `400`. Applicable to 55 of 73 methods.*
-* [`PermissionDeniedError`](./src/moderation_api/errors/permissiondeniederror.py): The API key cannot do this, or the plan limit for this resource is reached. Status code `403`. Applicable to 50 of 73 methods.*
-* [`InternalServerError`](./src/moderation_api/errors/internalservererror.py): Something went wrong on our side. Retry with backoff. Status code `500`. Applicable to 23 of 73 methods.*
-* [`ConflictError`](./src/moderation_api/errors/conflicterror.py): The request conflicts with the current state of a resource. Status code `409`. Applicable to 2 of 73 methods.*
+* [`NotFoundError`](./src/moderation_api/errors/notfounderror.py): The resource does not exist or the key cannot see it. Status code `404`. Applicable to 63 of 83 methods.*
+* [`PermissionDeniedError`](./src/moderation_api/errors/permissiondeniederror.py): The API key cannot do this, or the plan limit for this resource is reached. Status code `403`. Applicable to 60 of 83 methods.*
+* [`BadRequestError`](./src/moderation_api/errors/badrequesterror.py): The request is malformed or a parameter is invalid. Status code `400`. Applicable to 59 of 83 methods.*
+* [`InternalServerError`](./src/moderation_api/errors/internalservererror.py): Something went wrong on our side. Retry with backoff. Status code `500`. Applicable to 23 of 83 methods.*
+* [`ConflictError`](./src/moderation_api/errors/conflicterror.py): The request conflicts with the current state of a resource. Status code `409`. Applicable to 2 of 83 methods.*
 * [`ResponseValidationError`](./src/moderation_api/errors/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 
 </details>
