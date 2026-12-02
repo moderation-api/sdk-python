@@ -19,6 +19,8 @@ if TYPE_CHECKING:
     from moderation_api.actions import Actions
     from moderation_api.analytics import Analytics
     from moderation_api.authors import Authors
+    from moderation_api.brands import Brands
+    from moderation_api.campaigns import Campaigns
     from moderation_api.channels import Channels
     from moderation_api.content_sdk import ContentSDK
     from moderation_api.feedback import Feedback
@@ -48,6 +50,8 @@ class ModerationAPI(BaseSDK):
     projects: "Projects"
     channels: "Channels"
     rules: "Rules"
+    campaigns: "Campaigns"
+    brands: "Brands"
     _sub_sdk_map = {
         "analytics": ("moderation_api.analytics", "Analytics"),
         "authors": ("moderation_api.authors", "Authors"),
@@ -62,6 +66,8 @@ class ModerationAPI(BaseSDK):
         "projects": ("moderation_api.projects", "Projects"),
         "channels": ("moderation_api.channels", "Channels"),
         "rules": ("moderation_api.rules", "Rules"),
+        "campaigns": ("moderation_api.campaigns", "Campaigns"),
+        "brands": ("moderation_api.brands", "Brands"),
     }
 
     def __init__(
