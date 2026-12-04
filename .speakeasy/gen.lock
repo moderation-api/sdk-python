@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: 9620bfba-8df9-4d0e-8796-8423b39f97f0
 management:
-  docChecksum: b621bd9bf0d8c7d55fec284e3c0b253e
+  docChecksum: 928045c5265b258936a707354c43c3d4
   docVersion: 1.1.0
   speakeasyVersion: internal
   generationVersion: internal
-  releaseVersion: 2.6.0
-  configChecksum: 7c3f4129a8f4e83fa2ea64d1f7a30763
+  releaseVersion: 3.0.0
+  configChecksum: 680ef765ff253b21ab15e1cb0484ace4
   repoURL: https://github.com/moderation-api/sdk-python
   installationURL: https://github.com/moderation-api/sdk-python.git
   published: true
@@ -1061,7 +1061,7 @@ trackedFiles:
   pylintrc:
     last_write_checksum: sha1:235778cedebbd1ed182050e22505ea45e9b3186a
   pyproject.toml:
-    last_write_checksum: sha1:2ae2f5a7f8f25a6da901968dc9bcb3dc53f7d0c5
+    last_write_checksum: sha1:33a00fce1c052e141ae2a57478936942a88b952c
   scripts/prepare_readme.py:
     last_write_checksum: sha1:7b330dc0eb57c916a1158fd90c6227f8dc517c83
   scripts/publish.sh:
@@ -1075,7 +1075,7 @@ trackedFiles:
   src/moderation_api/_hooks/types.py:
     last_write_checksum: sha1:bb2a67c388c536a910bd205bd9582065c5d2de39
   src/moderation_api/_version.py:
-    last_write_checksum: sha1:9a8c4c9a12a38b4c5f64f2d7448dddb4361a2bfc
+    last_write_checksum: sha1:55f703e46fdb7162374adb899cae339b4623811d
   src/moderation_api/account.py:
     last_write_checksum: sha1:184d7da98d57398f23b83a572d3105e361ba430f
   src/moderation_api/actions.py:
