@@ -179,32 +179,32 @@ class PreviousPeriod(BaseModel):
 
 class FlagRateSpikeTypedDict(TypedDict):
     multiple: float
-    r"""How many times higher the recent flag rate is than the baseline, for example 2.4."""
+    r"""How many times higher the flag rate of the spike day is than the usual rate, for example 2.4."""
     recent_flag_rate: float
-    r"""The flag rate in the last 2 days."""
+    r"""The flag rate of the spike day: today or yesterday."""
     baseline_flag_rate: float
-    r"""The flag rate in the 30 days before that."""
+    r"""The usual flag rate: the median of the 28 days before the spike day."""
     recent_flagged: int
-    r"""Flagged requests in the last 2 days."""
+    r"""Flagged requests on the spike day."""
     recent_requests: int
-    r"""Requests in the last 2 days."""
+    r"""Requests on the spike day."""
 
 
 class FlagRateSpike(BaseModel):
     multiple: float
-    r"""How many times higher the recent flag rate is than the baseline, for example 2.4."""
+    r"""How many times higher the flag rate of the spike day is than the usual rate, for example 2.4."""
 
     recent_flag_rate: Annotated[float, pydantic.Field(alias="recentFlagRate")]
-    r"""The flag rate in the last 2 days."""
+    r"""The flag rate of the spike day: today or yesterday."""
 
     baseline_flag_rate: Annotated[float, pydantic.Field(alias="baselineFlagRate")]
-    r"""The flag rate in the 30 days before that."""
+    r"""The usual flag rate: the median of the 28 days before the spike day."""
 
     recent_flagged: Annotated[int, pydantic.Field(alias="recentFlagged")]
-    r"""Flagged requests in the last 2 days."""
+    r"""Flagged requests on the spike day."""
 
     recent_requests: Annotated[int, pydantic.Field(alias="recentRequests")]
-    r"""Requests in the last 2 days."""
+    r"""Requests on the spike day."""
 
 
 class GetAnalyticsSummaryResponseTypedDict(TypedDict):
@@ -221,7 +221,7 @@ class GetAnalyticsSummaryResponseTypedDict(TypedDict):
     pending_review: int
     r"""Items in the default review queue that nobody has reviewed yet, counted as the queue counts them (repeats count once). The queue looks back 30 days, so older items are not included. The range does not change it."""
     flag_rate_spike: Nullable[FlagRateSpikeTypedDict]
-    r"""Set when the flag rate of the last 2 days is at least 2 times the rate of the 30 days before, with at least 50 flagged requests. Null when there is no spike. Always for the full project: the range and channel do not change it."""
+    r"""Set when today or yesterday flagged far more than usual: a flag rate far outside the last 28 days, at least 2 times the usual flagged count for that weekday, and at least 50 flagged requests. Today is checked first. Null when there is no spike. Always for the full project: the range and channel do not change it."""
 
 
 class GetAnalyticsSummaryResponse(BaseModel):
@@ -245,7 +245,7 @@ class GetAnalyticsSummaryResponse(BaseModel):
     flag_rate_spike: Annotated[
         Nullable[FlagRateSpike], pydantic.Field(alias="flagRateSpike")
     ]
-    r"""Set when the flag rate of the last 2 days is at least 2 times the rate of the 30 days before, with at least 50 flagged requests. Null when there is no spike. Always for the full project: the range and channel do not change it."""
+    r"""Set when today or yesterday flagged far more than usual: a flag rate far outside the last 28 days, at least 2 times the usual flagged count for that weekday, and at least 50 flagged requests. Today is checked first. Null when there is no spike. Always for the full project: the range and channel do not change it."""
 
     @model_serializer(mode="wrap")
     def serialize_model(self, handler):

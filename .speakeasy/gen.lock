@@ -1,12 +1,12 @@
 lockVersion: 2.0.0
 id: 9620bfba-8df9-4d0e-8796-8423b39f97f0
 management:
-  docChecksum: b621bd9bf0d8c7d55fec284e3c0b253e
+  docChecksum: d15dc023c109c33b522f16c2e2df8454
   docVersion: 1.1.0
   speakeasyVersion: internal
   generationVersion: internal
-  releaseVersion: 2.6.0
-  configChecksum: 7c3f4129a8f4e83fa2ea64d1f7a30763
+  releaseVersion: 2.7.0
+  configChecksum: d240fa5a4c367b1457f727624811f07a
   repoURL: https://github.com/moderation-api/sdk-python
   installationURL: https://github.com/moderation-api/sdk-python.git
   published: true
@@ -331,7 +331,7 @@ trackedFiles:
   docs/models/flaggingmode.md:
     last_write_checksum: sha1:2b62179f3ffb684c32dbd22701c564701c6f608e
   docs/models/flagratespike.md:
-    last_write_checksum: sha1:03373a764758080a44df47a1a21bf69461ecedc4
+    last_write_checksum: sha1:ab7ff5e42527174955576bbc1fc36b185de54420
   docs/models/format_.md:
     last_write_checksum: sha1:25bd77251a3a6e37a2a66235f656a2b2ef543987
   docs/models/gambling.md:
@@ -399,7 +399,7 @@ trackedFiles:
   docs/models/getanalyticssummaryrequest.md:
     last_write_checksum: sha1:3ad9e141aad142faef805382b7ff870cb67263e8
   docs/models/getanalyticssummaryresponse.md:
-    last_write_checksum: sha1:03d68e3346eea964371d1da8d2f1afa9c61de666
+    last_write_checksum: sha1:490cd7659690993e255ce53ad808ab01f4d158a1
   docs/models/getanalyticsvolumesqueryparamrange.md:
     last_write_checksum: sha1:d459acd17772d5de478b62a417eea003fb8a2502
   docs/models/getanalyticsvolumesrangeresponse.md:
@@ -1061,7 +1061,7 @@ trackedFiles:
   pylintrc:
     last_write_checksum: sha1:235778cedebbd1ed182050e22505ea45e9b3186a
   pyproject.toml:
-    last_write_checksum: sha1:2ae2f5a7f8f25a6da901968dc9bcb3dc53f7d0c5
+    last_write_checksum: sha1:0bbd9ba6b6633589b996f3fd11589c2517a7b469
   scripts/prepare_readme.py:
     last_write_checksum: sha1:7b330dc0eb57c916a1158fd90c6227f8dc517c83
   scripts/publish.sh:
@@ -1075,7 +1075,7 @@ trackedFiles:
   src/moderation_api/_hooks/types.py:
     last_write_checksum: sha1:bb2a67c388c536a910bd205bd9582065c5d2de39
   src/moderation_api/_version.py:
-    last_write_checksum: sha1:9a8c4c9a12a38b4c5f64f2d7448dddb4361a2bfc
+    last_write_checksum: sha1:620e57fe122ee58027a9cc209151fb9ce4051f62
   src/moderation_api/account.py:
     last_write_checksum: sha1:184d7da98d57398f23b83a572d3105e361ba430f
   src/moderation_api/actions.py:
@@ -1211,7 +1211,7 @@ trackedFiles:
   src/moderation_api/models/getanalyticspoliciesop.py:
     last_write_checksum: sha1:1990b6de41bb94881a23105ef75296ae1f99b793
   src/moderation_api/models/getanalyticssummaryop.py:
-    last_write_checksum: sha1:e5b2534aba9d1b1debde157caf2760e8a9d3fdd5
+    last_write_checksum: sha1:2e1941c95c78ffa6a6b224640826a6b2a0ecc74e
   src/moderation_api/models/getanalyticsvolumesop.py:
     last_write_checksum: sha1:71dfd7ea6d95c28979eca23b9840373687f51c91
   src/moderation_api/models/getauthorop.py:
