@@ -34,3 +34,5 @@ This is an open enum. Unrecognized values will not fail type checks.
 - `"CAMPAIGN_CLUSTER_REJECTED"`
 - `"CAMPAIGN_NEW_BRAND_NAME"`
 - `"CAMPAIGN_NEW_WEBSITE"`
+- `"CONTENT_REJECTED"`
+- `"CONTENT_ALLOWED"`
