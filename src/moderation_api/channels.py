@@ -852,9 +852,9 @@ class Channels(BaseSDK):
         :param include_transcript_in_response: Whether audio and video transcripts are returned in responses.
         :param transcription_quality: Trade-off between transcription speed and accuracy.
         :param unicode_spoof_detection_enabled: Whether look-alike Unicode characters are normalized before moderation.
-        :param frame_capture_interval: Seconds between frames captured from a video.
-        :param max_frames_per_video: The most frames moderated per video.
-        :param spread_frames: Whether frames are spread evenly across the whole video.
+        :param frame_capture_interval: Least seconds between the extra frames captured inside a long video scene.
+        :param max_frames_per_video: The most frames moderated per video. Each scene gets a frame first.
+        :param spread_frames: Has no effect. Frames are always picked by scene, across the whole video.
         :param rule_evaluation_mode: `FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins.
         :param rule_default_action: The action when no rule matches.
         :param severity_triage_enabled: Whether the severity score decides the action after the custom rules: reject at `severityThresholdBlock`, review at `severityThresholdReview`.
@@ -1040,9 +1040,9 @@ class Channels(BaseSDK):
         :param include_transcript_in_response: Whether audio and video transcripts are returned in responses.
         :param transcription_quality: Trade-off between transcription speed and accuracy.
         :param unicode_spoof_detection_enabled: Whether look-alike Unicode characters are normalized before moderation.
-        :param frame_capture_interval: Seconds between frames captured from a video.
-        :param max_frames_per_video: The most frames moderated per video.
-        :param spread_frames: Whether frames are spread evenly across the whole video.
+        :param frame_capture_interval: Least seconds between the extra frames captured inside a long video scene.
+        :param max_frames_per_video: The most frames moderated per video. Each scene gets a frame first.
+        :param spread_frames: Has no effect. Frames are always picked by scene, across the whole video.
         :param rule_evaluation_mode: `FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins.
         :param rule_default_action: The action when no rule matches.
         :param severity_triage_enabled: Whether the severity score decides the action after the custom rules: reject at `severityThresholdBlock`, review at `severityThresholdReview`.

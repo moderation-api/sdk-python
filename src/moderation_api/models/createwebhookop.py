@@ -37,6 +37,8 @@ CreateWebhookEventTypeRequest = Literal[
     "CAMPAIGN_CLUSTER_REJECTED",
     "CAMPAIGN_NEW_BRAND_NAME",
     "CAMPAIGN_NEW_WEBSITE",
+    "CONTENT_REJECTED",
+    "CONTENT_ALLOWED",
 ]
 
 
@@ -150,6 +152,8 @@ CreateWebhookEventTypeResponse = Union[
         "CAMPAIGN_CLUSTER_REJECTED",
         "CAMPAIGN_NEW_BRAND_NAME",
         "CAMPAIGN_NEW_WEBSITE",
+        "CONTENT_REJECTED",
+        "CONTENT_ALLOWED",
     ],
     UnrecognizedStr,
 ]
