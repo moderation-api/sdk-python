@@ -87,11 +87,11 @@ class UpdateChannelRequestBodyTypedDict(TypedDict):
     unicode_spoof_detection_enabled: NotRequired[bool]
     r"""Whether look-alike Unicode characters are normalized before moderation."""
     frame_capture_interval: NotRequired[float]
-    r"""Seconds between frames captured from a video."""
+    r"""Least seconds between the extra frames captured inside a long video scene."""
     max_frames_per_video: NotRequired[int]
-    r"""The most frames moderated per video."""
+    r"""The most frames moderated per video. Each scene gets a frame first."""
     spread_frames: NotRequired[bool]
-    r"""Whether frames are spread evenly across the whole video."""
+    r"""Has no effect. Frames are always picked by scene, across the whole video."""
     rule_evaluation_mode: NotRequired[UpdateChannelRuleEvaluationMode]
     r"""`FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins."""
     rule_default_action: NotRequired[UpdateChannelRuleDefaultAction]
@@ -172,17 +172,17 @@ class UpdateChannelRequestBody(BaseModel):
     frame_capture_interval: Annotated[
         Optional[float], pydantic.Field(alias="frameCaptureInterval")
     ] = None
-    r"""Seconds between frames captured from a video."""
+    r"""Least seconds between the extra frames captured inside a long video scene."""
 
     max_frames_per_video: Annotated[
         Optional[int], pydantic.Field(alias="maxFramesPerVideo")
     ] = None
-    r"""The most frames moderated per video."""
+    r"""The most frames moderated per video. Each scene gets a frame first."""
 
     spread_frames: Annotated[Optional[bool], pydantic.Field(alias="spreadFrames")] = (
         None
     )
-    r"""Whether frames are spread evenly across the whole video."""
+    r"""Has no effect. Frames are always picked by scene, across the whole video."""
 
     rule_evaluation_mode: Annotated[
         Optional[UpdateChannelRuleEvaluationMode],

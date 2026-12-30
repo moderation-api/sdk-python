@@ -100,11 +100,11 @@ class ChannelTypedDict(TypedDict):
     unicode_spoof_detection_enabled: bool
     r"""Whether look-alike Unicode characters are normalized before moderation."""
     frame_capture_interval: float
-    r"""Seconds between frames captured from a video."""
+    r"""Least seconds between the extra frames captured inside a long video scene."""
     max_frames_per_video: int
-    r"""The most frames moderated per video."""
+    r"""The most frames moderated per video. Each scene gets a frame first."""
     spread_frames: bool
-    r"""Whether frames are spread evenly across the whole video."""
+    r"""Has no effect. Frames are always picked by scene, across the whole video."""
     rule_evaluation_mode: RuleEvaluationMode
     r"""`FIRST_MATCH`: the first matching rule, by priority, decides the action. `MOST_RESTRICTIVE`: every matching rule counts, and the strictest action wins."""
     rule_default_action: RuleDefaultAction
@@ -190,13 +190,13 @@ class Channel(BaseModel):
     frame_capture_interval: Annotated[
         float, pydantic.Field(alias="frameCaptureInterval")
     ]
-    r"""Seconds between frames captured from a video."""
+    r"""Least seconds between the extra frames captured inside a long video scene."""
 
     max_frames_per_video: Annotated[int, pydantic.Field(alias="maxFramesPerVideo")]
-    r"""The most frames moderated per video."""
+    r"""The most frames moderated per video. Each scene gets a frame first."""
 
     spread_frames: Annotated[bool, pydantic.Field(alias="spreadFrames")]
-    r"""Whether frames are spread evenly across the whole video."""
+    r"""Has no effect. Frames are always picked by scene, across the whole video."""
 
     rule_evaluation_mode: Annotated[
         RuleEvaluationMode, pydantic.Field(alias="ruleEvaluationMode")
